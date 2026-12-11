@@ -3,40 +3,129 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no">
 <title>라온 공지</title>
 <style>
-html,body{margin:0;height:100%;overflow:hidden;background:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none;overscroll-behavior:none}
-#stage{position:fixed;left:0;right:0;top:0;bottom:7vmin}
-#stage img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .6s;pointer-events:none;-webkit-user-drag:none}
-#stage img.on{opacity:1}
-#foot{position:fixed;left:0;right:0;bottom:0;height:7vmin;font:600 2.6vmin "Malgun Gothic","맑은 고딕",sans-serif;color:#555;text-align:center;line-height:6vmin}
-#bar{position:absolute;left:0;bottom:0;height:.7vmin;width:0;background:#7b3fa0}
+html,body{margin:0;height:100%;overflow:hidden;background:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none;overscroll-behavior:none;font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Microsoft YaHei",sans-serif;color:#222}
+.view{position:fixed;left:0;right:0;top:0;bottom:0;display:none}
+/* 목록 화면: 위 한국어, 아래 중국어 */
+#list.on{display:flex;flex-direction:column;padding:3.5vmin 5vmin 2vmin;box-sizing:border-box}
+#lhead{flex:none;display:flex;align-items:baseline;gap:3vmin}
+#lhead .en{font:700 2vmin/1 sans-serif;letter-spacing:.4vmin;color:#7b3fa0}
+#lhead h1{margin:0;font-size:5vmin;font-weight:800}
+.sec{flex:var(--g,1) 1 0;min-height:0;display:flex;flex-direction:column;margin-top:2.4vmin}
+.sec+.sec{border-top:.5vmin solid #7b3fa0;padding-top:2.4vmin}
+.guide{flex:none;padding:1.8vmin 2.8vmin;background:#f4eef8;border-left:1vmin solid #7b3fa0;border-radius:.8vmin;font-size:3vmin;font-weight:700;color:#4a2a63;line-height:1.4;word-break:keep-all}
+.guide .lg{display:inline-block;margin-right:1.6vmin;padding:.3vmin 1.4vmin;border-radius:.6vmin;background:#7b3fa0;color:#fff;font-size:2.1vmin;vertical-align:.2vmin}
+.tbl{flex:1;min-height:0;overflow:hidden;margin-top:1.4vmin}
+.tr{display:flex;align-items:center;border-bottom:.2vmin solid #e4e4e4;box-sizing:border-box}
+.tr.th{height:6.4vmin;border-bottom:.45vmin solid #222;font-weight:800;font-size:2.7vmin;color:#222}
+.tr.row{min-height:12vmin;padding:1.6vmin 0;font-size:3.6vmin}
+.tr.row.press{background:#f1e8f7}
+.c1{width:8vmin;flex:none;text-align:center;font-weight:800}
+.tr.row .c1{color:#7b3fa0;font-size:4vmin}
+.c2{width:var(--c2w,30%);flex:none;padding:0 2vmin;box-sizing:border-box;white-space:nowrap;overflow:hidden;color:#444}
+.tr.row .c2{font-size:var(--c2f,3.1vmin);font-weight:600}
+.c3{flex:1;min-width:0;padding-right:2vmin}
+.tr.row .c3{font-weight:700;line-height:1.3;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.c4{flex:none;width:7vmin;display:flex;justify-content:center}
+.c4 b{display:block;width:5.4vmin;height:5.4vmin;line-height:5.2vmin;text-align:center;border-radius:50%;background:#7b3fa0;color:#fff;font-size:3.4vmin;font-weight:700}
+.lfoot:empty{display:none}
+.lfoot{flex:none;height:7.4vmin;display:flex;align-items:center;justify-content:center;gap:3vmin;font-size:2.3vmin;color:#666}
+.empty{padding:4vmin 0;text-align:center;color:#888;font-size:2.8vmin}
+.nw{white-space:nowrap}
+.nl{display:block;line-height:1.3}
+#sec-zh .tr.row .c3,#sec-zh .guide{word-break:normal;overflow-wrap:anywhere}
+/* 공고 화면 */
+#stage{position:absolute;left:0;right:0;top:0;bottom:15vmin;background:#fff}
+#stage img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;-webkit-user-drag:none}
+#vbar{position:absolute;left:0;right:0;bottom:0;height:15vmin;background:#f6f6f6;border-top:.2vmin solid #ddd;display:flex;align-items:center;justify-content:space-between;padding:0 4vmin;box-sizing:border-box}
+#vtitle{position:absolute;left:4vmin;right:4vmin;top:1.2vmin;font-size:2.2vmin;color:#777;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn{display:inline-block;min-width:20vmin;padding:2vmin 2.6vmin;border-radius:1.2vmin;background:#fff;border:.3vmin solid #bbb;font-size:2.8vmin;font-weight:700;text-align:center;color:#333;box-sizing:border-box;white-space:nowrap}
+.lfoot .btn{padding:1.3vmin 2.4vmin;font-size:2.4vmin;min-width:18vmin}
+.btn.main{background:#7b3fa0;border-color:#7b3fa0;color:#fff}
+.btn.off{opacity:.25}
+.btn.press{filter:brightness(.85)}
+#pg{font-size:3.2vmin;font-weight:800;color:#444;min-width:14vmin;text-align:center}
+#vmid{display:flex;align-items:center;gap:2vmin;margin-top:3vmin}
+#vleft{margin-top:3vmin}
+#idle{position:absolute;right:4vmin;top:3vmin;font-size:2.4vmin;color:#555;background:rgba(255,255,255,.9);padding:1vmin 2vmin;border-radius:1vmin;border:.2vmin solid #ddd;display:none}
 #msg{position:fixed;left:0;right:0;top:45%;text-align:center;font:600 4vmin "Malgun Gothic","맑은 고딕",sans-serif;color:#666;display:none}
 #night{position:fixed;left:0;top:0;right:0;bottom:0;background:#000;display:none}
 #shield{position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483647;background:rgba(0,0,0,0);touch-action:none}
+.view.on{display:block}
+@media (orientation:landscape){
+ #list.on{padding:2.6vmin 4vmin 1vmin}
+ #lhead h1{font-size:4.4vmin}
+ .sec{margin-top:1.6vmin}.sec+.sec{padding-top:1.6vmin}
+ .guide{padding:1.1vmin 2.4vmin;font-size:2.5vmin}
+ .tbl{margin-top:.8vmin}
+ .tr.th{height:5vmin;font-size:2.3vmin}
+ .tr.row{min-height:8.6vmin;padding:.8vmin 0;font-size:3.2vmin}
+ .tr.row .c3{-webkit-line-clamp:1}
+ .lfoot{height:6.4vmin}
+ .lfoot .btn{padding:.9vmin 2.2vmin;font-size:2.2vmin}
+}
 </style></head>
 <body oncontextmenu="return false">
-<div id="stage"><img id="a" alt="" draggable="false"><img id="b" alt="" draggable="false"></div>
-<div id="foot"><span id="page"></span><div id="bar"></div></div>
+<div id="list" class="view">
+ <div id="lhead"><h1>공지사항 · 公告</h1><div class="en">RAON PRIVATE TOWN</div></div>
+ <div class="sec" id="sec-ko"><div class="guide"><span class="lg">한국어</span>확인하실 공고를 손가락으로 터치하시면 공고 내용을 보실 수 있습니다.</div><div class="tbl"></div><div class="lfoot"></div></div>
+ <div class="sec" id="sec-zh"><div class="guide"><span class="lg">中文</span>请用手指点击要查看的公告，即可查看公告内容。</div><div class="tbl"></div><div class="lfoot"></div></div>
+</div>
+<div id="view" class="view">
+ <div id="stage"><img id="img" alt="" draggable="false"></div>
+ <div id="idle"></div>
+ <div id="vbar"><div id="vtitle"></div>
+  <div id="vleft"><span class="btn main" data-act="home" id="bHome"></span></div>
+  <div id="vmid"><span class="btn" data-act="prev" id="bPrev"></span><span id="pg"></span><span class="btn" data-act="next" id="bNext"></span></div>
+ </div>
+</div>
 <div id="msg"></div><div id="night"></div><div id="shield"></div>
 <script>
 (function(){
-var KST=9*3600000,POLL=60000,qs=location.search,PREVIEW=/[?&]preview=1/.test(qs);
+var KST=9*3600000,POLL=60000,IDLE=120000,qs=location.search,PREVIEW=/[?&]preview=1/.test(qs);
 var mNow=/[?&]now=([^&]+)/.exec(qs),clockShift=mNow?new Date(decodeURIComponent(mNow[1])).getTime()-Date.now():0;
 var $=function(i){return document.getElementById(i)};
-var man=null,version=null,pending=null,idx=-1,slideAt=0,front='a',bootAt=Date.now(),loadedOnce=false,cache={};
+var man=null,version=null,pending=null,bootAt=Date.now(),loadedOnce=false,cache={};
+var T={ko:{head:['No.','공고번호','공고 제목'],home:'☰ 목록으로',prev:'◀ 이전 쪽',next:'다음 쪽 ▶',lprev:'▲ 앞 목록',lnext:'다음 목록 ▼',count:'게시 중인 공고 ',unit:'건',idle:'초 뒤 목록으로 돌아갑니다',empty:'현재 게시 중인 공고가 없습니다'},
+       zh:{head:['序号','公告编号','公告标题'],home:'☰ 返回列表',prev:'◀ 上一页',next:'下一页 ▶',lprev:'▲ 上一页',lnext:'下一页 ▼',count:'当前公告 ',unit:'条',idle:'秒后返回列表',empty:'暂无公告'}};
+var S={ko:{groups:[],starts:[0],lpage:0},zh:{groups:[],starts:[0],lpage:0}};
+var listKey='',mode='list',cur=null,page=0,lastTouch=0;
 function now(){return Date.now()+clockShift}
-// 터치·마우스·키 입력을 전부 차단
+// ── 입력: 브라우저 기본 동작은 전부 막고, 화면 안의 버튼·표만 직접 처리 ──
 var ev=['touchstart','touchmove','touchend','touchcancel','pointerdown','pointermove','pointerup','pointercancel','mousedown','mousemove','mouseup','click','dblclick','contextmenu','wheel','gesturestart','gesturechange','gestureend','dragstart','selectstart','keydown','keyup','keypress'];
-function fsOn(){var d=document,r=d.documentElement;if(d.fullscreenElement||d.webkitFullscreenElement)return;
+function fsOn(){var d=document,r=d.documentElement;if(PREVIEW||d.fullscreenElement||d.webkitFullscreenElement)return;
  var f=r.requestFullscreen||r.webkitRequestFullscreen||r.webkitRequestFullScreen;
  if(f){try{var q=f.call(r);if(q&&q.catch)q.catch(function(){})}catch(x){}}}
-function stop(e){if(e.type==='touchend'||e.type==='mouseup'||e.type==='pointerup'||e.type==='click')fsOn();if(e.cancelable)e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();return false}
+var USE=window.PointerEvent?'pointer':('ontouchstart' in window?'touch':'mouse'),st=null,pressed=null;
+function pt(e){var t=e.changedTouches&&e.changedTouches[0]||e;return{x:t.clientX,y:t.clientY}}
+function hit(x,y){var s=$('shield');s.style.display='none';var el=document.elementFromPoint(x,y);s.style.display='block';
+ while(el&&el!==document.body){if(el.getAttribute&&el.getAttribute('data-act'))return el;el=el.parentNode}return null}
+function secAt(y){var z=$('sec-zh').getBoundingClientRect();return y>=z.top?'zh':'ko'}
+function unpress(){if(pressed){pressed.classList.remove('press');pressed=null}}
+function stop(e){var ty=e.type;
+ if(ty==='touchend'||ty==='mouseup'||ty==='pointerup'||ty==='click')fsOn();
+ if(!PREVIEW&&ty.indexOf(USE)===0){
+  if(ty===USE+'down'||ty==='touchstart'){var p=pt(e);st={x:p.x,y:p.y};lastTouch=now();unpress();pressed=hit(p.x,p.y);if(pressed)pressed.classList.add('press')}
+  else if((ty===USE+'up'||ty==='touchend')&&st){var q=pt(e),dx=q.x-st.x,dy=q.y-st.y;lastTouch=now();unpress();
+   if(Math.abs(dx)>window.innerWidth*0.08&&Math.abs(dx)>Math.abs(dy)*1.5)swipe(dx<0?1:-1,st.y);
+   else if(Math.abs(dx)<30&&Math.abs(dy)<30){var h=hit(q.x,q.y);if(h)act(h.getAttribute('data-act'))}
+   st=null}
+  else if(ty===USE+'cancel'||ty==='touchcancel'){unpress();st=null}}
+ if(e.cancelable)e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();return false}
 for(var i=0;i<ev.length;i++){window.addEventListener(ev[i],stop,{capture:true,passive:false})}
-function kstMs(s,endOfDay){ // "YYYY-MM-DD" 또는 "YYYY-MM-DDTHH:MM"을 한국시간으로 해석
+function act(a){var p=a.split(':');
+ if(a==='home'){goList();return}
+ if(a==='prev'){turn(-1);return}
+ if(a==='next'){turn(1);return}
+ if(p[0]==='lprev'){var s=S[p[1]];if(s.lpage>0){s.lpage--;drawSec(p[1])}return}
+ if(p[0]==='lnext'){var s2=S[p[1]];if(s2.lpage+1<s2.starts.length){s2.lpage++;drawSec(p[1])}return}
+ if(p[0]==='g'){var g=S[p[1]].groups[+p[2]];if(g)open(g)}}
+function swipe(d,y){if(mode==='view')turn(d);else{var l=secAt(y);act((d>0?'lnext:':'lprev:')+l)}}
+// ── 날짜·운영시간 ──
+function kstMs(s,endOfDay){
  if(!s)return endOfDay?Infinity:-Infinity;
  var m=/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/.exec(s);if(!m)return endOfDay?Infinity:-Infinity;
  var t=Date.UTC(+m[1],+m[2]-1,+m[3],+(m[4]||0),+(m[5]||0))-KST;
- return (endOfDay&&!m[4])?t+86400000:t;
-}
+ return (endOfDay&&!m[4])?t+86400000:t}
 function active(){var o=[],t=now(),s=(man&&man.slides)||[];
  for(var i=0;i<s.length;i++){if(cache[s[i].src]&&t>=kstMs(s[i].start,false)&&t<kstMs(s[i].end,true))o.push(s[i])}
  return o}
@@ -44,6 +133,62 @@ function inHours(){if(PREVIEW||!man||!man.hours)return true;
  var d=new Date(now()+KST),m=d.getUTCHours()*60+d.getUTCMinutes();
  function p(x){var a=x.split(':');return a[0]*60+ +a[1]}
  return m>=p(man.hours.on)&&m<p(man.hours.off)}
+// ── 제목 → 언어·공고번호·공고제목·쪽 ──
+// 제목에 한글이 있으면 한국어 공고, 한글이 없으면 중국어 공고로 봅니다.
+function parse(title){var t=String(title||'').trim(),pg=0,m=/_(\d+)\s*$/.exec(t);
+ if(m){pg=+m[1];t=t.slice(0,m.index).trim()}
+ var no='',name=t;
+ if((m=/^\[([^\]]+)\]\s*(.*)$/.exec(t))){no=m[1].trim();name=m[2].trim()}
+ else if((m=/^(.*?(?:제|第)\s*[\d\-]+\s*(?:호|号))\s*(.*)$/.exec(t))){no=m[1].trim();name=m[2].trim()}
+ return{key:t,no:no,name:name||t,pg:pg,lang:/[가-힣]/.test(t)?'ko':'zh'}}
+function build(){var l=active(),out={ko:[],zh:[]},map={};
+ for(var i=0;i<l.length;i++){var p=parse(l[i].title),k=p.lang+'|'+(p.key||l[i].src);
+  if(!map[k]){map[k]={key:k,lang:p.lang,no:p.no,name:p.name,pages:[]};out[p.lang].push(map[k])}
+  map[k].pages.push({src:l[i].src,pg:p.pg,i:i})}
+ ['ko','zh'].forEach(function(g){out[g].forEach(function(x){x.pages.sort(function(a,b){return(a.pg-b.pg)||(a.i-b.i)})})});
+ return out}
+function land(){return innerWidth>innerHeight}
+function noParts(no){no=String(no||'-').trim();if(land())return[no];var m=/^(KTPOPS-[^-]+)-(.+)$/.exec(no)||/^(.*\S)\s+(\S+)$/.exec(no);return m?[m[1],m[2]]:[no]}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function noWrap(s){return esc(s).split(' ').filter(Boolean).map(function(w){return w.replace(/^(KTPOPS-)(.+)$/,'$1\u0001$2').split('\u0001').map(function(x){return '<span class="nw">'+x+'</span>'}).join('<wbr>')}).join(' ')}
+// ── 목록 화면 ──
+function head(L){var h=T[L].head;return '<div class="tr th"><div class="c1">'+h[0]+'</div><div class="c2">'+h[1]+'</div><div class="c3">'+h[2]+'</div><div class="c4"></div></div>'}
+function rowHtml(L,i){var g=S[L].groups[i];return '<div class="tr row" data-act="g:'+L+':'+i+'"><div class="c1">'+(i+1)+'</div><div class="c2">'+noParts(g.no).map(function(x){return '<span class="nl">'+esc(x)+'</span>'}).join('')+'</div><div class="c3">'+esc(g.name)+'</div><div class="c4"><b>›</b></div></div>'}
+function drawSec(L){var s=S[L],sec=$('sec-'+L),t=sec.querySelector('.tbl'),f=sec.querySelector('.lfoot'),n=s.groups.length;
+ if(!n){t.innerHTML=head(L)+'<div class="empty">'+T[L].empty+'</div>';f.innerHTML='';return}
+ // 한 화면에 들어가는 줄 수를 실제로 재서 목록 쪽을 나눕니다
+ s.starts=[0];var i=0;
+ while(i<n){t.innerHTML=head(L);var lim=t.clientHeight,c=0;
+  while(i<n){t.insertAdjacentHTML('beforeend',rowHtml(L,i));if(t.scrollHeight>lim+1&&c>0){t.removeChild(t.lastChild);break}i++;c++}
+  if(i<n)s.starts.push(i)}
+ var pages=s.starts.length;if(s.lpage>=pages)s.lpage=0;
+ var a=s.starts[s.lpage],b=s.lpage+1<pages?s.starts[s.lpage+1]:n,h=head(L);
+ for(var j=a;j<b;j++)h+=rowHtml(L,j);
+ t.innerHTML=h;
+ f.innerHTML=pages>1?'<span class="btn'+(s.lpage?'':' off')+'" data-act="lprev:'+L+'">'+T[L].lprev+'</span><span>'+(s.lpage+1)+' / '+pages+'</span><span class="btn'+(s.lpage<pages-1?'':' off')+'" data-act="lnext:'+L+'">'+T[L].lnext+'</span>'
+  :''}
+function fitCols(){// 두 표의 공고번호 칸 너비를 가장 긴 번호에 맞춰 똑같이 맞춥니다
+ var L=$('list'),vm=Math.min(innerWidth,innerHeight)/100,base=3.1*vm,m=document.createElement('span'),w=0;
+ m.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;font-weight:600;font-size:'+base+'px';L.appendChild(m);
+ ['ko','zh'].forEach(function(k){S[k].groups.forEach(function(g){noParts(g.no).forEach(function(x){m.textContent=x;w=Math.max(w,m.getBoundingClientRect().width)})})});
+ L.removeChild(m);
+ var tw=$('sec-ko').querySelector('.tbl').clientWidth||innerWidth*0.9,max=tw*(land()?0.34:0.3),pad=4*vm,f=base;
+ if(w+pad>max){f=base*(max-pad)/w;w=max-pad}
+ L.style.setProperty('--c2w',Math.ceil(w+pad)+'px');L.style.setProperty('--c2f',f+'px')}
+function drawList(){var L2=land();$('sec-ko').style.setProperty('--g',L2?1:Math.max(1,S.ko.groups.length));$('sec-zh').style.setProperty('--g',L2?1:Math.max(1,S.zh.groups.length));fitCols();drawSec('ko');drawSec('zh')}
+function showList(){$('view').className='view';$('list').className='view on'}
+function goList(){mode='list';cur=null;S.ko.lpage=S.zh.lpage=0;showList();drawList()}
+// ── 공고 화면 ──
+function open(g){cur=g;page=0;mode='view';var t=T[g.lang];
+ $('bHome').textContent=t.home;$('bPrev').textContent=t.prev;$('bNext').textContent=t.next;
+ $('list').className='view';$('view').className='view on';drawView()}
+function turn(d){if(!cur)return;var n=page+d;if(n<0||n>=cur.pages.length)return;page=n;drawView()}
+function drawView(){var p=cur.pages[page];$('img').src=p.src;
+ $('vtitle').textContent=(cur.no?'['+cur.no+'] ':'')+cur.name;
+ var n=cur.pages.length;$('pg').textContent=(page+1)+' / '+n;
+ $('vmid').style.visibility=n>1?'visible':'hidden';
+ $('bPrev').className='btn'+(page>0?'':' off');$('bNext').className='btn'+(page<n-1?'':' off')}
+// ── 공고 목록 받아오기 ──
 function preload(list,done){var n=list.length,ok={};if(!n)return done(ok);
  function one(s){var im=new Image(),fin=false;function end(g){if(fin)return;fin=true;if(g)ok[s]=im;if(--n===0)done(ok)}
   im.onload=function(){end(true)};im.onerror=function(){end(false)};setTimeout(function(){end(false)},30000);im.src=s}
@@ -52,24 +197,27 @@ function poll(){var x=new XMLHttpRequest();x.open('GET','manifest.json?t='+Date.
  x.onload=function(){if(x.status!==200)return;var m;try{m=JSON.parse(x.responseText)}catch(e){return}
   loadedOnce=true;if(m.version===version||(pending&&pending.version===m.version))return;
   var src=[];for(var i=0;i<m.slides.length;i++)src.push(m.slides[i].src);
-  var old=pending;pending={version:m.version,wait:true};
-  preload(src,function(ok){pending={version:m.version,man:m,cache:ok}});old=null};
+  pending={version:m.version,wait:true};
+  preload(src,function(ok){pending={version:m.version,man:m,cache:ok}})};
  x.send()}
-function show(s){var f=front==='a'?'b':'a',el=$(f),o=$(front);el.src=s.src;el.className='on';o.className='';front=f}
+function refresh(){var g=build(),k=JSON.stringify(g);
+ if(k===listKey)return;listKey=k;S.ko.groups=g.ko;S.zh.groups=g.zh;
+ if(mode==='view'){var still=null,arr=S[cur.lang].groups;for(var i=0;i<arr.length;i++)if(arr[i].key===cur.key)still=arr[i];
+  if(!still){goList();return}cur=still;if(page>=cur.pages.length)page=0;drawView()}
+ else{showList();drawList()}}
 function tick(){
- if(pending&&pending.man){man=pending.man;cache=pending.cache;version=pending.version;pending=null;idx=-1;slideAt=0}
+ if(pending&&pending.man){man=pending.man;cache=pending.cache;version=pending.version;pending=null;listKey=''}
  var on=inHours();$('night').style.display=on?'none':'block';
- if(!on){ // 운영시간 외: 검은 화면, 하루 한 번 새로고침으로 메모리 정리
-  if(loadedOnce&&Date.now()-bootAt>6*3600000)location.reload();
-  idx=-1;slideAt=0;return}
- if(!man){return}
- var l=active(),t=now(),dur=((man.slideSeconds||18)*1000),i2=$('msg');
- if(!l.length){i2.style.display='block';i2.innerHTML='현재 게시 중인 공고가 없습니다';$('a').className=$('b').className='';$('page').innerHTML='';$('bar').style.width=0;idx=-1;return}
- i2.style.display='none';
- if(idx<0||t-slideAt>=dur||t<slideAt){idx=idx<0?0:(idx+1)%l.length;if(idx>=l.length)idx=0;show(l[idx]);slideAt=t;$('page').innerHTML=(idx+1)+' / '+l.length}
- $('bar').style.width=Math.min(100,(t-slideAt)/dur*100)+'%';
-}
-$('msg').innerHTML='공지사항을 불러오는 중입니다';$('msg').style.display='block';
+ if(!on){if(loadedOnce&&Date.now()-bootAt>6*3600000)location.reload();if(mode!=='list'||S.ko.lpage||S.zh.lpage)goList();return}
+ if(!man)return;
+ if($('msg').style.display!=='none'){$('msg').style.display='none';listKey=''}
+ refresh();
+ var left=IDLE-(now()-lastTouch);
+ if(mode==='view'||S.ko.lpage||S.zh.lpage){
+  if(left<=0)goList();
+  else if(mode==='view'){var t2=left<=30000?Math.ceil(left/1000)+T[cur.lang].idle:'';$('idle').textContent=t2;$('idle').style.display=t2?'block':'none'}}}
+window.addEventListener('resize',function(){if(mode==='list')drawList()});
+$('msg').innerHTML='공지사항을 불러오는 중입니다 · 正在加载公告';$('msg').style.display='block';
 poll();setInterval(poll,POLL);setInterval(tick,250);
 })();
 </script></body></html>
