@@ -10,25 +10,25 @@ html,body{margin:0;height:100%;overflow:hidden;background:#fff;-webkit-user-sele
 #lhead{flex:none;display:flex;align-items:baseline;gap:3vmin}
 #lhead .en{font:700 2vmin/1 sans-serif;letter-spacing:.4vmin;color:#7b3fa0}
 #lhead h1{margin:0;font-size:5vmin;font-weight:800}
-.sec{flex:var(--g,1) 1 0;min-height:0;display:flex;flex-direction:column;margin-top:2.4vmin}
-.sec+.sec{border-top:.5vmin solid #7b3fa0;padding-top:2.4vmin}
-.guide{flex:none;padding:1.8vmin 2.8vmin;background:#f4eef8;border-left:1vmin solid #7b3fa0;border-radius:.8vmin;font-size:3vmin;font-weight:700;color:#4a2a63;line-height:1.4;word-break:keep-all}
+.sec{flex:1 1 0;min-height:0;display:flex;flex-direction:column;box-sizing:border-box;padding-top:2.2vmin;border-top:.5vmin solid transparent}
+.sec+.sec{border-top-color:#7b3fa0}
+.guide{flex:none;white-space:nowrap;overflow:hidden;padding:1.8vmin 2.8vmin;background:#f4eef8;border-left:1vmin solid #7b3fa0;border-radius:.8vmin;font-size:3vmin;font-weight:700;color:#4a2a63;line-height:1.4;word-break:keep-all}
 .guide .lg{display:inline-block;margin-right:1.6vmin;padding:.3vmin 1.4vmin;border-radius:.6vmin;background:#7b3fa0;color:#fff;font-size:2.1vmin;vertical-align:.2vmin}
 .tbl{flex:1;min-height:0;overflow:hidden;margin-top:1.4vmin}
 .tr{display:flex;align-items:center;border-bottom:.2vmin solid #e4e4e4;box-sizing:border-box}
 .tr.th{height:6.4vmin;border-bottom:.45vmin solid #222;font-weight:800;font-size:2.7vmin;color:#222}
-.tr.row{min-height:12vmin;padding:1.6vmin 0;font-size:3.6vmin}
+.tr.row{height:var(--rh,12vmin);font-size:var(--tf,3.6vmin);overflow:hidden}
+.tr.row.blank{border-bottom-color:#f0f0f0}
 .tr.row.press{background:#f1e8f7}
 .c1{width:8vmin;flex:none;text-align:center;font-weight:800}
-.tr.row .c1{color:#7b3fa0;font-size:4vmin}
+.tr.row .c1{color:#7b3fa0;font-size:1.1em}
 .c2{width:var(--c2w,30%);flex:none;padding:0 2vmin;box-sizing:border-box;white-space:nowrap;overflow:hidden;color:#444}
 .tr.row .c2{font-size:var(--c2f,3.1vmin);font-weight:600}
 .c3{flex:1;min-width:0;padding-right:2vmin}
-.tr.row .c3{font-weight:700;line-height:1.3;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tr.row .c3{font-weight:700;line-height:1.28;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .c4{flex:none;width:7vmin;display:flex;justify-content:center}
 .c4 b{display:block;width:5.4vmin;height:5.4vmin;line-height:5.2vmin;text-align:center;border-radius:50%;background:#7b3fa0;color:#fff;font-size:3.4vmin;font-weight:700}
-.lfoot:empty{display:none}
-.lfoot{flex:none;height:7.4vmin;display:flex;align-items:center;justify-content:center;gap:3vmin;font-size:2.3vmin;color:#666}
+.lfoot{flex:none;height:6.6vmin;display:flex;align-items:center;justify-content:center;gap:3vmin;font-size:2.3vmin;color:#666}
 .empty{padding:4vmin 0;text-align:center;color:#888;font-size:2.8vmin}
 .nw{white-space:nowrap}
 .nl{display:block;line-height:1.3}
@@ -54,11 +54,11 @@ html,body{margin:0;height:100%;overflow:hidden;background:#fff;-webkit-user-sele
 @media (orientation:landscape){
  #list.on{padding:2.6vmin 4vmin 1vmin}
  #lhead h1{font-size:4.4vmin}
- .sec{margin-top:1.6vmin}.sec+.sec{padding-top:1.6vmin}
+ .sec{padding-top:1.4vmin}
  .guide{padding:1.1vmin 2.4vmin;font-size:2.5vmin}
  .tbl{margin-top:.8vmin}
  .tr.th{height:5vmin;font-size:2.3vmin}
- .tr.row{min-height:8.6vmin;padding:.8vmin 0;font-size:3.2vmin}
+ 
  .tr.row .c3{-webkit-line-clamp:1}
  .lfoot{height:6.4vmin}
  .lfoot .btn{padding:.9vmin 2.2vmin;font-size:2.2vmin}
@@ -81,7 +81,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#fff;-webkit-user-sele
 <div id="msg"></div><div id="night"></div><div id="shield"></div>
 <script>
 (function(){
-var KST=9*3600000,POLL=60000,IDLE=120000,qs=location.search,PREVIEW=/[?&]preview=1/.test(qs);
+var ROWS=+((/[?&]rows=(\d+)/.exec(location.search)||[])[1]||5),KST=9*3600000,POLL=60000,IDLE=120000,qs=location.search,PREVIEW=/[?&]preview=1/.test(qs);
 var mNow=/[?&]now=([^&]+)/.exec(qs),clockShift=mNow?new Date(decodeURIComponent(mNow[1])).getTime()-Date.now():0;
 var $=function(i){return document.getElementById(i)};
 var man=null,version=null,pending=null,bootAt=Date.now(),loadedOnce=false,cache={};
@@ -155,27 +155,31 @@ function noWrap(s){return esc(s).split(' ').filter(Boolean).map(function(w){retu
 function head(L){var h=T[L].head;return '<div class="tr th"><div class="c1">'+h[0]+'</div><div class="c2">'+h[1]+'</div><div class="c3">'+h[2]+'</div><div class="c4"></div></div>'}
 function rowHtml(L,i){var g=S[L].groups[i];return '<div class="tr row" data-act="g:'+L+':'+i+'"><div class="c1">'+(i+1)+'</div><div class="c2">'+noParts(g.no).map(function(x){return '<span class="nl">'+esc(x)+'</span>'}).join('')+'</div><div class="c3">'+esc(g.name)+'</div><div class="c4"><b>›</b></div></div>'}
 function drawSec(L){var s=S[L],sec=$('sec-'+L),t=sec.querySelector('.tbl'),f=sec.querySelector('.lfoot'),n=s.groups.length;
- if(!n){t.innerHTML=head(L)+'<div class="empty">'+T[L].empty+'</div>';f.innerHTML='';return}
- // 한 화면에 들어가는 줄 수를 실제로 재서 목록 쪽을 나눕니다
- s.starts=[0];var i=0;
- while(i<n){t.innerHTML=head(L);var lim=t.clientHeight,c=0;
-  while(i<n){t.insertAdjacentHTML('beforeend',rowHtml(L,i));if(t.scrollHeight>lim+1&&c>0){t.removeChild(t.lastChild);break}i++;c++}
-  if(i<n)s.starts.push(i)}
- var pages=s.starts.length;if(s.lpage>=pages)s.lpage=0;
- var a=s.starts[s.lpage],b=s.lpage+1<pages?s.starts[s.lpage+1]:n,h=head(L);
- for(var j=a;j<b;j++)h+=rowHtml(L,j);
+ // 표마다 줄 수를 ROWS개로 고정해 같은 자리에 나오게 합니다
+ var pages=Math.max(1,Math.ceil(n/ROWS));if(s.lpage>=pages)s.lpage=0;
+ s.starts=[];for(var k=0;k<pages;k++)s.starts.push(k*ROWS);
+ var a=s.lpage*ROWS,h=head(L);
+ for(var j=a;j<a+ROWS;j++)h+=j<n?rowHtml(L,j):'<div class="tr row blank"></div>';
  t.innerHTML=h;
- f.innerHTML=pages>1?'<span class="btn'+(s.lpage?'':' off')+'" data-act="lprev:'+L+'">'+T[L].lprev+'</span><span>'+(s.lpage+1)+' / '+pages+'</span><span class="btn'+(s.lpage<pages-1?'':' off')+'" data-act="lnext:'+L+'">'+T[L].lnext+'</span>'
-  :''}
+ if(!n){var b0=t.querySelector('.tr.row');if(b0)b0.innerHTML='<div class="empty">'+T[L].empty+'</div>'}
+ f.innerHTML=pages>1?'<span class="btn'+(s.lpage?'':' off')+'" data-act="lprev:'+L+'">'+T[L].lprev+'</span><span>'+(s.lpage+1)+' / '+pages+'</span><span class="btn'+(s.lpage<pages-1?'':' off')+'" data-act="lnext:'+L+'">'+T[L].lnext+'</span>':''}
+function sizeRows(){// 남은 높이를 ROWS줄로 똑같이 나누고, 줄 높이에 맞춰 글씨 크기를 정합니다
+ var t=$('sec-ko').querySelector('.tbl'),th=t.querySelector('.tr.th');var H=Math.min(t.clientHeight,$('sec-zh').querySelector('.tbl').clientHeight)-(th?th.offsetHeight:0);
+ var rh=Math.floor(H/ROWS),L=$('list');L.style.setProperty('--rh',rh+'px');
+ var fs=Math.min(rh*0.30,Math.min(innerWidth,innerHeight)*0.038);L.style.setProperty('--tf',fs+'px');L.style.setProperty('--nf',fs*0.86+'px')}
 function fitCols(){// 두 표의 공고번호 칸 너비를 가장 긴 번호에 맞춰 똑같이 맞춥니다
- var L=$('list'),vm=Math.min(innerWidth,innerHeight)/100,base=3.1*vm,m=document.createElement('span'),w=0;
+ var L=$('list'),vm=Math.min(innerWidth,innerHeight)/100,base=parseFloat(getComputedStyle(L).getPropertyValue('--nf'))||3.1*vm,m=document.createElement('span'),w=0;
  m.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;font-weight:600;font-size:'+base+'px';L.appendChild(m);
  ['ko','zh'].forEach(function(k){S[k].groups.forEach(function(g){noParts(g.no).forEach(function(x){m.textContent=x;w=Math.max(w,m.getBoundingClientRect().width)})})});
  L.removeChild(m);
  var tw=$('sec-ko').querySelector('.tbl').clientWidth||innerWidth*0.9,max=tw*(land()?0.34:0.3),pad=4*vm,f=base;
  if(w+pad>max){f=base*(max-pad)/w;w=max-pad}
  L.style.setProperty('--c2w',Math.ceil(w+pad)+'px');L.style.setProperty('--c2f',f+'px')}
-function drawList(){var L2=land();$('sec-ko').style.setProperty('--g',L2?1:Math.max(1,S.ko.groups.length));$('sec-zh').style.setProperty('--g',L2?1:Math.max(1,S.zh.groups.length));fitCols();drawSec('ko');drawSec('zh')}
+function fitGuide(){// 안내 문구를 두 표 모두 한 줄로 맞춰 위아래 칸 높이를 똑같이 만듭니다
+ var g=document.querySelectorAll('.guide'),vm=Math.min(innerWidth,innerHeight)/100,f=3*vm;
+ for(var i=0;i<g.length;i++)g[i].style.fontSize='';
+ for(var k=0;k<30;k++){var ok=true;for(var j=0;j<g.length;j++){g[j].style.fontSize=f+'px';if(g[j].scrollWidth>g[j].clientWidth+1)ok=false}if(ok)break;f*=0.96}}
+function drawList(){fitGuide();drawSec('ko');drawSec('zh');sizeRows();fitCols()}
 function showList(){$('view').className='view';$('list').className='view on'}
 function goList(){mode='list';cur=null;S.ko.lpage=S.zh.lpage=0;showList();drawList()}
 // ── 공고 화면 ──
